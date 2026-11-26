@@ -19,7 +19,7 @@ pub const fn java_native_method_definition(
         fn_body_native_or_exception_table: body,
         ptr_name: fullname.as_ptr(),
         exception_table_count: 0,
-        unk3: 0,
+        frame_size: 0,
         index_in_vtable: 0,
         access_flags: 0x100, // ACC_NATIVE // TODO use enum
         unk6: 0,

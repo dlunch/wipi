@@ -37,7 +37,9 @@ cfg_if::cfg_if! {
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 pub struct InitParam0 {
-    pub unk: u32,
+    /// Compiled code polls this byte at method entry and loop back-edges and calls
+    /// [`java::WIPIJBInterface::fn_safepoint`] while it is nonzero.
+    pub safepoint_requested: u32,
 }
 
 #[repr(C)]
@@ -70,7 +72,9 @@ pub struct InitParam3 {
 pub struct InitParam4 {
     pub fn_get_interface: GetInterfacePtr,
     pub fn_java_throw: u32,
-    pub unk1: u32,
+    /// Throws an existing exception instance.
+    pub fn_java_throw_instance: u32,
+    /// Called without arguments when `fn_java_array_new` returns null.
     pub unk2: u32,
     pub fn_java_is_instance: u32,
     pub fn_java_new: JavaClassNewPtr,
