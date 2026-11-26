@@ -47,20 +47,20 @@ static CLET_CARD_CLASS_METHODS: JavaMethodArray<4> = JavaMethodArray([
     ptr::null(),
 ]);
 
-extern "C" fn clet_card_init(_: u32, args: *const *const ()) -> *const () {
+extern "C" fn clet_card_init(args: *const *const ()) -> *const () {
     let args = unsafe { slice::from_raw_parts(args, 1) };
     let this = args[0];
 
     java_invoke_special(c"org/kwis/msp/lcdui/Card", c".()V+<init>", this, &[])
 }
 
-extern "C" fn clet_card_paint(_: u32, _args: *const *const ()) -> *const () {
+extern "C" fn clet_card_paint(_args: *const *const ()) -> *const () {
     unsafe { paint_clet() }
 
     ptr::null()
 }
 
-extern "C" fn clet_card_key_notify(_: u32, args: *const *const ()) -> *const () {
+extern "C" fn clet_card_key_notify(args: *const *const ()) -> *const () {
     let args = unsafe { slice::from_raw_parts(args, 3) };
     let _this = args[0];
     let r#type = args[1] as i32;

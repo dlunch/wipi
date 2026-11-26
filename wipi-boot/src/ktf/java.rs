@@ -99,30 +99,27 @@ fn java_invoke(
 
         if (*method).access_flags & 0x100 == 0x100 {
             // native method
-            let body: extern "C" fn(*const (), *const ()) -> *const () =
+            let body: extern "C" fn(*const ()) -> *const () =
                 transmute((*method).fn_body_native_or_exception_table);
 
             #[allow(clippy::collapsible_else_if)]
             if let Some(instance) = instance {
                 if args.is_empty() {
-                    (body)(ptr::null(), [instance].as_ptr() as *const ())
+                    (body)([instance].as_ptr() as *const ())
                 } else if args.len() == 1 {
-                    (body)(ptr::null(), [instance, args[0]].as_ptr() as *const ())
+                    (body)([instance, args[0]].as_ptr() as *const ())
                 } else if args.len() == 2 {
-                    (body)(
-                        ptr::null(),
-                        [instance, args[0], args[1]].as_ptr() as *const (),
-                    )
+                    (body)([instance, args[0], args[1]].as_ptr() as *const ())
                 } else {
                     panic!("Too many arguments");
                 }
             } else {
                 if args.is_empty() {
-                    (body)(ptr::null(), [].as_ptr())
+                    (body)([].as_ptr())
                 } else if args.len() == 1 {
-                    (body)(ptr::null(), [args[0]].as_ptr() as *const ())
+                    (body)([args[0]].as_ptr() as *const ())
                 } else if args.len() == 2 {
-                    (body)(ptr::null(), [args[0], args[1]].as_ptr() as *const ())
+                    (body)([args[0], args[1]].as_ptr() as *const ())
                 } else {
                     panic!("Too many arguments");
                 }
