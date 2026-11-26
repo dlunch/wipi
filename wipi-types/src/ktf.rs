@@ -53,7 +53,7 @@ pub struct InitParam3 {
     pub unk2: u32,
     pub unk3: u32,
     pub unk4: u32,
-    // java array allocation pool for primitive type
+    // array classes for primitive element types, passed back to `fn_java_array_new`
     pub boolean: u32,
     pub char: u32,
     pub float: u32,
@@ -72,7 +72,7 @@ pub struct InitParam4 {
     pub fn_java_throw: u32,
     pub unk1: u32,
     pub unk2: u32,
-    pub fn_java_check_type: u32,
+    pub fn_java_is_instance: u32,
     pub fn_java_new: JavaClassNewPtr,
     pub fn_java_array_new: u32,
     /// Receives each root reference from [`WipiExe::fn_visit_gc_roots`].
