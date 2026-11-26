@@ -11,7 +11,8 @@ cfg_if::cfg_if! {
 
         use self::java::JavaClass;
 
-        type ExeInterfaceInitPtr = extern "C" fn(*const InitParam0, *const InitParam1, *const InitParam2, *const InitParam3, *const InitParam4) -> u32;
+        // The third argument is the base address that instance headers offset their class from.
+        type ExeInterfaceInitPtr = extern "C" fn(*const InitParam0, *const InitParam1, *const (), *const InitParam3, *const InitParam4) -> u32;
         type ExeInterfaceGetClassPtr = extern "C" fn(*const c_char) -> *const ();
         type ExeInterfaceFunctionsPtr = *const ExeInterfaceFunctions;
         type StringPtr = *const c_char;
@@ -43,15 +44,6 @@ pub struct InitParam0 {
 #[derive(Clone, Copy, Pod, Zeroable)]
 pub struct InitParam1 {
     pub ptr_jvm_exception_context: u32,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy, Pod, Zeroable)]
-pub struct InitParam2 {
-    pub unk1: u32,
-    pub unk2: u32,
-    pub unk3: u32,
-    pub ptr_java_vtables: [u32; 128],
 }
 
 #[repr(C)]

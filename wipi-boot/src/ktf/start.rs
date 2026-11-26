@@ -5,8 +5,8 @@ use core::{
 };
 
 use wipi_types::ktf::{
-    ExeInterface, ExeInterfaceFunctions, InitParam0, InitParam1, InitParam2, InitParam3,
-    InitParam4, WipiExe, java::JavaClass, wipic::WIPICInterface,
+    ExeInterface, ExeInterfaceFunctions, InitParam0, InitParam1, InitParam3, InitParam4, WipiExe,
+    java::JavaClass, wipic::WIPICInterface,
 };
 
 use crate::ktf::{clet::CLET_CLASS, clet_card::CLET_CARD_CLASS, globals};
@@ -101,14 +101,13 @@ extern "C" fn wipi_start() -> u32 {
 extern "C" fn exe_start(
     param0: *const InitParam0,
     param1: *const InitParam1,
-    param2: *const InitParam2,
+    _class_base: *const (),
     param3: *const InitParam3,
     param4: *const InitParam4,
 ) -> u32 {
     unsafe {
         globals::INIT_PARAM_0 = param0;
         globals::INIT_PARAM_1 = param1;
-        globals::INIT_PARAM_2 = param2;
         globals::INIT_PARAM_3 = param3;
         globals::INIT_PARAM_4 = param4;
 

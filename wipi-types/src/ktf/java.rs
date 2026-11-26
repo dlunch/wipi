@@ -72,7 +72,7 @@ pub struct JavaClassInstance {
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 pub struct JavaClassInstanceFields {
-    pub vtable_index: u32, // left shifted by 5
+    pub class_offset: u32, // class address relative to the init base address, left shifted by 5
     pub fields: [u32; 1],
 }
 
