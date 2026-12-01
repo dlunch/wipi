@@ -49,17 +49,20 @@ pub struct WIPICFramebuffer {
 // MC_GrpImage
 #[repr(C)]
 #[derive(Clone, Copy)]
-#[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
+#[cfg_attr(
+    all(not(target_os = "none"), not(feature = "simulation")),
+    derive(Pod, Zeroable)
+)]
 pub struct WIPICImage {
-    pub img: WIPICFramebuffer,
-    pub mask: WIPICFramebuffer,
-    pub loop_count: WIPICWord,
-    pub delay: WIPICWord,
-    pub animated: WIPICWord,
+    pub img: WIPICIndirectPtr,
+    pub mask: WIPICIndirectPtr,
+    pub loop_count: i32,
+    pub delay: i32,
+    pub animated: i32,
     pub buf: WIPICIndirectPtr,
-    pub offset: WIPICWord,
-    pub current: WIPICWord,
-    pub len: WIPICWord,
+    pub offset: i32,
+    pub current: i32,
+    pub len: i32,
 }
 
 // MC_GrpContext

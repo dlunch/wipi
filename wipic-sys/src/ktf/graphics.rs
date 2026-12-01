@@ -29,7 +29,8 @@ pub fn framebuffer_info(framebuffer: WIPICIndirectPtr) -> FramebufferInfo {
 pub fn image_size(image: WIPICIndirectPtr) -> (u32, u32) {
     let image = unsafe { &*(deref_indirect_ptr(image) as *const WIPICImage) };
 
-    (image.img.width as _, image.img.height as _)
+    let framebuffer = unsafe { &*(deref_indirect_ptr(image.img) as *const WIPICFramebuffer) };
+    (framebuffer.width as _, framebuffer.height as _)
 }
 
 pub fn get_screen_framebuffer() -> WIPICIndirectPtr {
