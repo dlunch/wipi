@@ -69,13 +69,13 @@ pub struct WIPICImage {
 pub struct WIPICGraphicsContext {
     pub mask: u32,
     /// top-left x, y, bottom-right x, y
-    pub clip: [u16; 4],
+    pub clip: [i32; 4],
     pub fgpxl: u32,
     pub bgpxl: u32,
     pub transpxl: u32,
     pub alpha: u32,
     /// x, y
-    pub offset: [u16; 2],
+    pub offset: [i32; 2],
     pub pixel_op_func_ptr: WIPICWord, // MC_GrpPixelOpProc
     pub param1: WIPICWord,
     pub reserved: WIPICWord,
