@@ -5,7 +5,7 @@ use wipi_types::{
     lgt::wipic::{
         ImportModule, LgtFramebuffer, LgtGraphicsContext, LgtGraphicsView, LgtImage, WIPICMethod,
     },
-    wipic::{TargetPtr, WIPICError, WIPICFramebuffer, WIPICImage, WIPICIndirectPtr},
+    wipic::{TargetPtr, WIPICError, WIPICFramebuffer, WIPICIndirectPtr},
 };
 
 use crate::FramebufferInfo;
@@ -37,9 +37,9 @@ pub fn framebuffer_info(framebuffer: WIPICIndirectPtr) -> FramebufferInfo {
 pub fn image_size(image: WIPICIndirectPtr) -> (u32, u32) {
     unsafe {
         let image = &*(image.0 as *const LgtImage);
-        let image = &*(image.ptr_image as *const WIPICImage);
+        let framebuffer = &*(image.ptr_image as *const WIPICFramebuffer);
 
-        (image.img.width, image.img.height)
+        (framebuffer.width, framebuffer.height)
     }
 }
 

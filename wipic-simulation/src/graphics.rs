@@ -185,24 +185,16 @@ pub fn create_image(data: &[u8]) -> Result<WIPICImage, WIPICError> {
         buf: WIPICIndirectPtr(img_buf_ptr as _),
     };
 
-    let mask_fb = WIPICFramebuffer {
-        width: 0,
-        height: 0,
-        bpl: 0,
-        bpp: 0,
-        buf: WIPICIndirectPtr(0),
-    };
-
     let image = WIPICImage {
-        img: img_fb,
-        mask: mask_fb,
+        img: WIPICIndirectPtr(Box::into_raw(Box::new(img_fb)) as _),
+        mask: WIPICIndirectPtr(0),
         loop_count: 0,
         delay: 0,
         animated: 0,
         buf: WIPICIndirectPtr(0),
         offset: 0,
         current: 0,
-        len: data.len(),
+        len: data.len() as i32,
     };
 
     Ok(image)
@@ -314,19 +306,19 @@ pub unsafe fn draw_image(
     _graphics_context: *const WIPICGraphicsContext,
 ) {
     let fb = unsafe { &*framebuffer };
-    let img = unsafe { &*image };
+    let img = unsafe { &*((*image).img.0 as *const WIPICFramebuffer) };
 
     let dst_buf = fb.buf.0 as *mut u8;
-    let src_buf = img.img.buf.0 as *const u8;
+    let src_buf = img.buf.0 as *const u8;
 
-    let src_bpp = img.img.bpp / 8;
+    let src_bpp = img.bpp / 8;
     let dst_bpp = fb.bpp / 8;
 
     for row in 0..h as usize {
         let src_y = sy as usize + row;
         let dst_y = dy as usize + row;
 
-        if src_y >= img.img.height || dst_y >= fb.height {
+        if src_y >= img.height || dst_y >= fb.height {
             continue;
         }
 
@@ -334,11 +326,11 @@ pub unsafe fn draw_image(
             let src_x = sx as usize + col;
             let dst_x = dx as usize + col;
 
-            if src_x >= img.img.width || dst_x >= fb.width {
+            if src_x >= img.width || dst_x >= fb.width {
                 continue;
             }
 
-            let src_offset = src_y * img.img.bpl + src_x * src_bpp;
+            let src_offset = src_y * img.bpl + src_x * src_bpp;
             let dst_offset = dst_y * fb.bpl + dst_x * dst_bpp;
 
             unsafe {
