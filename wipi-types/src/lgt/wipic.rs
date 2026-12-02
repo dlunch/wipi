@@ -1,6 +1,8 @@
 #[cfg(not(target_os = "none"))]
 use bytemuck::{Pod, Zeroable};
 
+use crate::wipic::{WIPICFramebuffer, WIPICIndirectPtr};
+
 #[repr(u32)]
 pub enum ImportModule {
     WIPIC = 0x1fb,
@@ -67,6 +69,25 @@ pub struct LgtGraphicsView {
 pub struct LgtImage {
     pub ptr_image: u32,
     pub ptr_framebuffer: u32,
+}
+
+/// LGT views point directly to the inline color framebuffer at the start of this record.
+#[repr(C)]
+#[derive(Clone, Copy)]
+#[cfg_attr(
+    all(not(target_os = "none"), not(feature = "simulation")),
+    derive(Pod, Zeroable)
+)]
+pub struct LgtImageBacking {
+    pub img: WIPICFramebuffer,
+    pub mask: WIPICFramebuffer,
+    pub loop_count: i32,
+    pub delay: i32,
+    pub animated: i32,
+    pub buf: WIPICIndirectPtr,
+    pub offset: u32,
+    pub current: i32,
+    pub len: u32,
 }
 
 #[repr(C)]
