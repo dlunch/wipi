@@ -3,7 +3,8 @@ use core::mem::transmute;
 use wipi_boot::lgt::get_external_method;
 use wipi_types::{
     lgt::wipic::{
-        ImportModule, LgtFramebuffer, LgtGraphicsContext, LgtGraphicsView, LgtImage, WIPICMethod,
+        ImportModule, LgtFramebuffer, LgtGraphicsContext, LgtGraphicsView, LgtImageHandle,
+        WIPICMethod,
     },
     wipic::{TargetPtr, WIPICError, WIPICFramebuffer, WIPICIndirectPtr},
 };
@@ -36,7 +37,7 @@ pub fn framebuffer_info(framebuffer: WIPICIndirectPtr) -> FramebufferInfo {
 
 pub fn image_size(image: WIPICIndirectPtr) -> (u32, u32) {
     unsafe {
-        let image = &*(image.0 as *const LgtImage);
+        let image = &*(image.0 as *const LgtImageHandle);
         let framebuffer = &*(image.ptr_image as *const WIPICFramebuffer);
 
         (framebuffer.width, framebuffer.height)

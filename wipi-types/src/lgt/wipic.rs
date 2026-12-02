@@ -66,7 +66,7 @@ pub struct LgtGraphicsView {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtImage {
+pub struct LgtImageHandle {
     pub ptr_image: u32,
     pub ptr_framebuffer: u32,
 }
@@ -78,7 +78,7 @@ pub struct LgtImage {
     all(not(target_os = "none"), not(feature = "simulation")),
     derive(Pod, Zeroable)
 )]
-pub struct LgtImageBacking {
+pub struct LgtImage {
     pub img: WIPICFramebuffer,
     pub mask: WIPICFramebuffer,
     pub loop_count: i32,
