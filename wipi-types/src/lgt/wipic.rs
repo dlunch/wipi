@@ -71,7 +71,7 @@ pub struct LgtImageHandle {
     pub ptr_framebuffer: u32,
 }
 
-/// LGT views point directly to the inline color framebuffer at the start of this record.
+/// `MC_GrpImage` record: LGT keeps the color and mask framebuffers inline, and views point directly to the color framebuffer at its start.
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(
