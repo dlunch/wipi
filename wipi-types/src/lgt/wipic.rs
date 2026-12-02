@@ -1,6 +1,8 @@
 #[cfg(not(target_os = "none"))]
 use bytemuck::{Pod, Zeroable};
 
+use crate::wipic::{WIPICFramebuffer, WIPICIndirectPtr};
+
 #[repr(u32)]
 pub enum ImportModule {
     WIPIC = 0x1fb,
@@ -64,9 +66,28 @@ pub struct LgtGraphicsView {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtImage {
+pub struct LgtImageHandle {
     pub ptr_image: u32,
     pub ptr_framebuffer: u32,
+}
+
+/// `MC_GrpImage` record: LGT keeps the color and mask framebuffers inline, and views point directly to the color framebuffer at its start.
+#[repr(C)]
+#[derive(Clone, Copy)]
+#[cfg_attr(
+    all(not(target_os = "none"), not(feature = "simulation")),
+    derive(Pod, Zeroable)
+)]
+pub struct LgtImage {
+    pub img: WIPICFramebuffer,
+    pub mask: WIPICFramebuffer,
+    pub loop_count: i32,
+    pub delay: i32,
+    pub animated: i32,
+    pub buf: WIPICIndirectPtr,
+    pub offset: u32,
+    pub current: i32,
+    pub len: u32,
 }
 
 #[repr(C)]
