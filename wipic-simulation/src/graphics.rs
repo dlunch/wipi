@@ -404,10 +404,10 @@ struct ClipRect {
 impl ClipRect {
     fn from_context(context: &WIPICGraphicsContext) -> Self {
         Self {
-            left: context.clip[0] as i32,
-            top: context.clip[1] as i32,
-            right: context.clip[2] as i32,
-            bottom: context.clip[3] as i32,
+            left: context.clip[0],
+            top: context.clip[1],
+            right: context.clip[2],
+            bottom: context.clip[3],
         }
     }
 
@@ -440,9 +440,9 @@ fn draw_system_font_string(
         space_advance = 1;
     }
 
-    let origin_x = x + gctx.offset[0] as i32;
+    let origin_x = x + gctx.offset[0];
     let mut cursor_x = origin_x;
-    let mut cursor_y = y + gctx.offset[1] as i32;
+    let mut cursor_y = y + gctx.offset[1];
 
     for ch in text.chars() {
         match ch {
