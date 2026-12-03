@@ -46,46 +46,6 @@ pub struct WIPICFramebuffer {
     pub buf: WIPICIndirectPtr,
 }
 
-// MC_GrpImage
-#[repr(C)]
-#[derive(Clone, Copy)]
-#[cfg_attr(
-    all(not(target_os = "none"), not(feature = "simulation")),
-    derive(Pod, Zeroable)
-)]
-pub struct WIPICImage {
-    pub img: WIPICIndirectPtr,
-    pub mask: WIPICIndirectPtr,
-    pub loop_count: i32,
-    pub delay: i32,
-    pub animated: i32,
-    pub buf: WIPICIndirectPtr,
-    pub offset: i32,
-    pub current: i32,
-    pub len: i32,
-}
-
-// MC_GrpContext
-#[repr(C, packed(4))]
-#[derive(Default, Clone, Copy)]
-#[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct WIPICGraphicsContext {
-    pub mask: u32,
-    /// top-left x, y, bottom-right x, y
-    pub clip: [i32; 4],
-    pub fgpxl: u32,
-    pub bgpxl: u32,
-    pub transpxl: u32,
-    pub alpha: u32,
-    /// x, y
-    pub offset: [i32; 2],
-    pub pixel_op_func_ptr: WIPICWord, // MC_GrpPixelOpProc
-    pub param1: WIPICWord,
-    pub reserved: WIPICWord,
-    pub font: WIPICWord,
-    pub style: WIPICWord,
-}
-
 #[derive(Debug, Eq, PartialEq)]
 #[repr(i32)]
 pub enum WIPICError {

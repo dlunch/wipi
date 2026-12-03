@@ -132,7 +132,10 @@ pub struct JavaExceptionHandler {
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-#[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
+#[cfg_attr(
+    all(not(target_os = "none"), not(feature = "simulation")),
+    derive(Pod, Zeroable)
+)]
 pub struct WIPIJBInterface {
     pub unk1: u32,
     pub fn_java_jump_1: TargetPtr,
