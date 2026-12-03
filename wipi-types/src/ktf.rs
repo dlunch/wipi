@@ -1,4 +1,5 @@
 pub mod java;
+pub mod mn;
 pub mod wipic;
 
 use bytemuck::{Pod, Zeroable};

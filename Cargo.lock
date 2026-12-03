@@ -3191,12 +3191,11 @@ version = "0.0.1"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
 ]
 
 [[package]]
 name = "wipi-types"
-version = "0.0.12"
+version = "0.0.13"
 dependencies = [
  "bytemuck",
  "cfg-if",

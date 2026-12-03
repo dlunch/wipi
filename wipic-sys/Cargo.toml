@@ -9,7 +9,7 @@ repository.workspace = true
 [features]
 ktf = ["wipi-types/ktf", "wipi-boot/ktf"]
 lgt = ["wipi-types/lgt", "wipi-boot/lgt"]
-simulation = ["wipi-types/ktf", "wipi-types/simulation", "wipi-boot/simulation", "wipic-simulation"]
+simulation = ["wipi-types/ktf", "wipi-types/simulation", "wipic-simulation"]
 
 [dependencies]
 cfg-if = { workspace = true }
