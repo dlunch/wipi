@@ -3,7 +3,7 @@ use core::mem::transmute;
 use wipi_boot::lgt::get_external_method;
 use wipi_types::{
     lgt::wipic::{
-        ImportModule, LgtFramebuffer, LgtGraphicsContext, LgtGraphicsView, LgtImageHandle,
+        self as lgt_wipic, ImportModule, LgtGraphicsView, LgtImageHandle, WIPICGraphicsContext,
         WIPICMethod,
     },
     wipic::{TargetPtr, WIPICError, WIPICFramebuffer, WIPICIndirectPtr},
@@ -11,7 +11,7 @@ use wipi_types::{
 
 use crate::FramebufferInfo;
 
-pub type GraphicsContext = LgtGraphicsContext;
+pub type GraphicsContext = WIPICGraphicsContext;
 
 pub fn set_foreground(context: &mut GraphicsContext, pixel: u32) {
     context.foreground = pixel;
@@ -20,7 +20,7 @@ pub fn set_foreground(context: &mut GraphicsContext, pixel: u32) {
 pub fn framebuffer_info(framebuffer: WIPICIndirectPtr) -> FramebufferInfo {
     // An LGT framebuffer handle points at a view into a backing pixel buffer.
     unsafe {
-        let framebuffer = &*(framebuffer.0 as *const LgtFramebuffer);
+        let framebuffer = &*(framebuffer.0 as *const lgt_wipic::WIPICFramebuffer);
         let view = &*(framebuffer.ptr_graphics as *const LgtGraphicsView);
         let backing = &*(view.ptr_backing as *const WIPICFramebuffer);
         let offset = view.y as u32 * backing.bpl + view.x as u32 * (backing.bpp / 8);
