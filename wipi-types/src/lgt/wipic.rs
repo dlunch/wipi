@@ -1,7 +1,7 @@
 #[cfg(not(target_os = "none"))]
 use bytemuck::{Pod, Zeroable};
 
-use crate::wipic::{WIPICFramebuffer, WIPICIndirectPtr};
+use crate::wipic::{self, WIPICIndirectPtr};
 
 #[repr(u32)]
 pub enum ImportModule {
@@ -45,7 +45,7 @@ pub enum WIPICMethod {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtFramebuffer {
+pub struct WIPICFramebuffer {
     pub owned_image: u32,
     pub ptr_graphics: u32,
     pub ptr_image: u32,
@@ -55,7 +55,7 @@ pub struct LgtFramebuffer {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtGraphicsView {
+pub struct WIPICGraphicsView {
     pub ptr_backing: u32,
     pub x: i32,
     pub y: i32,
@@ -66,7 +66,7 @@ pub struct LgtGraphicsView {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtImageHandle {
+pub struct WIPICImageHandle {
     pub ptr_image: u32,
     pub ptr_framebuffer: u32,
 }
@@ -78,9 +78,9 @@ pub struct LgtImageHandle {
     all(not(target_os = "none"), not(feature = "simulation")),
     derive(Pod, Zeroable)
 )]
-pub struct LgtImage {
-    pub img: WIPICFramebuffer,
-    pub mask: WIPICFramebuffer,
+pub struct WIPICImage {
+    pub img: wipic::WIPICFramebuffer,
+    pub mask: wipic::WIPICFramebuffer,
     pub loop_count: i32,
     pub delay: i32,
     pub animated: i32,
@@ -93,7 +93,7 @@ pub struct LgtImage {
 #[repr(C)]
 #[derive(Default, Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct LgtGraphicsContext {
+pub struct WIPICGraphicsContext {
     pub clip_x1: i32,
     pub clip_y1: i32,
     pub clip_x2: i32,
