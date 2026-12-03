@@ -55,7 +55,7 @@ pub struct WIPICFramebuffer {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct WIPICGraphicsView {
+pub struct LgtGraphicsView {
     pub ptr_backing: u32,
     pub x: i32,
     pub y: i32,
@@ -66,7 +66,7 @@ pub struct WIPICGraphicsView {
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[cfg_attr(not(target_os = "none"), derive(Pod, Zeroable))]
-pub struct WIPICImageHandle {
+pub struct LgtImageHandle {
     pub ptr_image: u32,
     pub ptr_framebuffer: u32,
 }
