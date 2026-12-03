@@ -4,7 +4,7 @@ pub const LGT_JAVA_CLASS_SUPER_CLASS_IS_NAME: u8 = 0x02;
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClass {
+pub struct LgtJavaClass {
     pub unk1: u32,
     pub unk2: u32,
     pub ptr_descriptor: u32,
@@ -12,7 +12,7 @@ pub struct JavaClass {
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassDescriptor {
+pub struct LgtJavaClassDescriptor {
     pub access_flags: u32,
     /// Next class record in the compiler-generated singly linked list.
     pub ptr_next_class: u32,
@@ -34,7 +34,7 @@ pub struct JavaClassDescriptor {
     pub unk10: u8,
     /// Number of method entries following the class pointer in `ptr_vtable`.
     pub vtable_count: u16,
-    /// Points to a count-prefixed `JavaClassNames` record.
+    /// Points to a count-prefixed `LgtJavaClassNames` record.
     pub ptr_interface_names: u32,
     /// Links member metadata to a runtime class and patches member indices.
     pub fn_link_members: u32,
@@ -44,20 +44,20 @@ pub struct JavaClassDescriptor {
     pub fn_get_class: u32,
     pub ptr_methods: u32,
     pub ptr_fields: u32,
-    /// Points to `JavaClassFieldStorage`.
+    /// Points to `LgtJavaClassFieldStorage`.
     pub ptr_class_fields: u32,
     pub unk14: u32,
     /// Number of 32-bit static field words following the field-storage prefix.
     pub static_field_word_count: u32,
 }
 
-/// Runtime-owned storage referenced by `JavaClassDescriptor::ptr_class_fields`.
+/// Runtime-owned storage referenced by `LgtJavaClassDescriptor::ptr_class_fields`.
 ///
 /// The first five words precede the class's static field words. Their individual
 /// meanings are not yet confirmed.
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassFieldStorage {
+pub struct LgtJavaClassFieldStorage {
     pub unk_prefix: [u32; 5],
     pub static_fields: [u32; 0],
 }
@@ -65,7 +65,7 @@ pub struct JavaClassFieldStorage {
 /// Count-prefixed class-name pointers used by class interface lists.
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassNames {
+pub struct LgtJavaClassNames {
     pub count: u32,
     pub names: [u32; 0],
 }
@@ -73,7 +73,7 @@ pub struct JavaClassNames {
 /// Count-prefixed pointers to mutable compiler-generated interface-dispatch reference cells.
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaInterfaceReferences {
+pub struct LgtJavaInterfaceReferences {
     pub count: u32,
     pub references: [u32; 0],
 }
@@ -81,13 +81,13 @@ pub struct JavaInterfaceReferences {
 /// Interface-dispatch reference cell containing a generated class pointer or an external class-name pointer that is replaced when linked.
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaInterfaceReference {
+pub struct LgtJavaInterfaceReference {
     pub ptr_class_or_name: u32,
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassField {
+pub struct LgtJavaClassField {
     pub ptr_class: u32,
     pub ptr_name: u32,
     pub ptr_descriptor: u32,
@@ -98,14 +98,14 @@ pub struct JavaClassField {
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassFields {
+pub struct LgtJavaClassFields {
     pub count: u32,
-    pub fields: [JavaClassField; 0],
+    pub fields: [LgtJavaClassField; 0],
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassMethod {
+pub struct LgtJavaClassMethod {
     pub ptr_class: u32,
     pub ptr_name: u32,
     pub ptr_descriptor: u32,
@@ -119,15 +119,15 @@ pub struct JavaClassMethod {
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassMethods {
+pub struct LgtJavaClassMethods {
     pub count: u32,
-    pub methods: [JavaClassMethod; 0],
+    pub methods: [LgtJavaClassMethod; 0],
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 /// Member ranges used when linking an imported or exported class.
-pub struct JavaClassLink {
+pub struct LgtJavaClassLink {
     pub ptr_name: u32,
     pub instance_field_offset: u16,
     pub instance_field_count: u16,
@@ -143,14 +143,14 @@ pub struct JavaClassLink {
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassLinks {
+pub struct LgtJavaClassLinks {
     pub count: u32,
-    pub classes: [JavaClassLink; 0],
+    pub classes: [LgtJavaClassLink; 0],
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
-pub struct JavaClassInstance {
+pub struct LgtJavaClassInstance {
     pub ptr_dispatch_table: u32,
     pub unk1: u32,
     pub ptr_fields: u32,
