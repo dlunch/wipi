@@ -51,10 +51,21 @@ pub struct WIPICFramebuffer {
 pub enum WIPICError {
     ImageDone = 1,
     Success = 0,
+    Error = -1,
+    BadFileDescriptor = -2,
+    BadFileName = -3,
+    AlreadyExists = -5,
     Invalid = -9,
+    NameTooLong = -11,
     NoSuchEntry = -12,
+    NotEmpty = -15,
+    NotSupported = -16,
+    NoMemory = -17,
     InsufficientBufferSize = -18,
+    DataTooBig = -21,
     BadRecordId = -22,
+    EndOfFile = -23,
+    Access = -24,
     InvalidHandle = -25,
 }
 
