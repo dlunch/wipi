@@ -3195,7 +3195,7 @@ dependencies = [
 
 [[package]]
 name = "wipi-types"
-version = "0.0.13"
+version = "0.0.14"
 dependencies = [
  "bytemuck",
  "cfg-if",
