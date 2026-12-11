@@ -8,11 +8,11 @@ repository.workspace = true
 
 [features]
 skt = []
-ktf = ["dep:cfg-if"]
-lgt = ["dep:cfg-if"]
+ktf = []
+lgt = []
 simulation = []
 
 [dependencies]
-cfg-if = { workspace = true, optional = true }
+cfg-if = { workspace = true }
 
 bytemuck = { version = "^1.23", default-features = false, features = ["derive"] }
