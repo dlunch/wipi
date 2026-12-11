@@ -1,8 +1,7 @@
 use core::{mem, ptr, slice};
 
-use wipi_types::{
-    ktf::wipic::{WIPICGraphicsContext, WIPICImage},
-    wipic::{WIPICError, WIPICFramebuffer, WIPICIndirectPtr},
+use wipi_types::wipic::{
+    WIPICError, WIPICFramebuffer, WIPICGraphicsContext, WIPICImage, WIPICIndirectPtr,
 };
 use wipic_simulation::kernel::alloc;
 

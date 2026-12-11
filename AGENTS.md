@@ -61,7 +61,8 @@ let f: extern "C" fn(...) = unsafe { transmute(get_external_method(ImportModule:
 |------|----------|-------|
 | Public API (user-facing) | `wipi/src/` | App trait, framebuffer, timer, filesystem, etc |
 | C type definitions | `wipi-types/src/wipic.rs` | WIPICWord, TargetPtr, interface structs |
-| KTF interface table | `wipi-types/src/ktf/wipic.rs` | WIPICKnlInterface, WIPICGraphicsInterface |
+| Shared kernel and graphics interfaces | `wipi-types/src/wipic.rs` | WIPICKnlInterface, WIPICGraphicsInterface |
+| Carrier-specific interface tables | `wipi-types/src/{ktf,skt}/wipic.rs` | KTF interfaces and SK Telecom ApiLink.h layouts |
 | LGT method IDs | `wipi-types/src/lgt/wipic.rs` | WIPICMethod enum (hex IDs from wie project) |
 | FFI bindings | `wipic-sys/src/{ktf,lgt,simulation}/` | kernel.rs, graphics.rs, fs.rs per platform |
 | Boot/init | `wipi-boot/src/{ktf,lgt}/start.rs` | Global pointer setup, clet registration |
