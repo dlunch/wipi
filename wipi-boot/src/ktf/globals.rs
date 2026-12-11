@@ -1,9 +1,12 @@
 use core::ptr;
 
-use wipi_types::ktf::{
-    InitParam0, InitParam1, InitParam3, InitParam4,
-    java::WIPIJBInterface,
-    wipic::{WIPICFsInterface, WIPICGraphicsInterface, WIPICKnlInterface, WIPICMediaInterface},
+use wipi_types::{
+    ktf::{
+        InitParam0, InitParam1, InitParam3, InitParam4,
+        java::WIPIJBInterface,
+        wipic::{WIPICFsInterface, WIPICMediaInterface},
+    },
+    wipic::{WIPICGraphicsInterface, WIPICKnlInterface},
 };
 
 pub(super) static mut INIT_PARAM_0: *const InitParam0 = ptr::null();

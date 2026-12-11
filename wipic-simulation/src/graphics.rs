@@ -8,9 +8,8 @@ use font_kit::handle::Handle;
 use font_kit::properties::Properties;
 use font_kit::source::SystemSource;
 use once_cell::sync::Lazy;
-use wipi_types::{
-    ktf::wipic::{WIPICGraphicsContext, WIPICImage},
-    wipic::{WIPICError, WIPICFramebuffer, WIPICIndirectPtr},
+use wipi_types::wipic::{
+    WIPICError, WIPICFramebuffer, WIPICGraphicsContext, WIPICImage, WIPICIndirectPtr,
 };
 
 use crate::kernel::alloc;

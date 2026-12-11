@@ -1,9 +1,9 @@
 use core::mem::transmute;
 
 use wipi_boot::ktf::WIPIC_GRAPHICS_INTERFACE;
-use wipi_types::{
-    ktf::wipic::{WIPICGraphicsContext, WIPICImage},
-    wipic::{TargetPtr, WIPICError, WIPICFramebuffer, WIPICIndirectPtr, WIPICWord},
+use wipi_types::wipic::{
+    TargetPtr, WIPICError, WIPICFramebuffer, WIPICGraphicsContext, WIPICImage, WIPICIndirectPtr,
+    WIPICWord,
 };
 
 use crate::{FramebufferInfo, deref_indirect_ptr};
