@@ -1,5 +1,3 @@
-//! Guest layouts from the SK Telecom SDK ApiLink.h (FEATURE_WIPI20, narrow-character C library).
-
 use crate::wipic::{TargetPtr, WIPICGraphicsInterface, WIPICKnlInterface};
 
 #[cfg(not(target_os = "none"))]
