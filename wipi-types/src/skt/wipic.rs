@@ -82,6 +82,9 @@ pub struct ApiLinkTable {
     pub reserved51: TargetPtr,
     pub reserved52: TargetPtr,
     pub reserved53: TargetPtr,
+    // Older handset layouts keep two more groups after the documented table.
+    pub unk75: TargetPtr,
+    pub unk76: TargetPtr,
 }
 
 #[repr(C)]
