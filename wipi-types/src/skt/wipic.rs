@@ -76,9 +76,9 @@ pub struct ApiLinkTable {
     pub math: TargetPtr,
     pub security: TargetPtr,
     // Older handset layouts put the nine HI Micro3D tables at 68-76, where the documented
-    // table has reserved slots and the wide-character table; those layouts use `wide` for Atrans3i.
+    // table has reserved slots and, at 69, the wide-character table.
     pub micro3d_act_table: TargetPtr,
-    pub wide: TargetPtr,
+    pub micro3d_atrans3i: TargetPtr,
     pub micro3d_figure: TargetPtr,
     pub micro3d_m3d: TargetPtr,
     pub micro3d_render: TargetPtr,
