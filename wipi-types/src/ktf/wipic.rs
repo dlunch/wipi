@@ -18,7 +18,7 @@ pub struct WIPICInterface {
     pub uic_interface: TargetPtr,
     pub media_interface: TargetPtr,
     pub net_interface: TargetPtr,
-    pub interface_11: TargetPtr,
+    pub phone_interface: TargetPtr,
     pub interface_12: TargetPtr,
     pub interface_13: TargetPtr,
     pub interface_14: TargetPtr,
