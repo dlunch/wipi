@@ -55,6 +55,7 @@ pub enum WIPICError {
     BadFileDescriptor = -2,
     BadFileName = -3,
     AlreadyExists = -5,
+    BadFormat = -6,
     Invalid = -9,
     NameTooLong = -11,
     NoSuchEntry = -12,
